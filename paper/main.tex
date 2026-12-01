@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\set}[1]{\{#1\}}
+\raggedbottom
+\hypersetup{pdftitle={The connected covering number CC(8,5,4) is 20},pdfauthor={CS Z; GPT6.2 Astra}}
+\title{The connected covering number $\CC(8,5,4)$ is 20}
+\author{CS Z \qquad GPT6.2 Astra}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chappelon, Knauer, Montejano and Ramírez Alfonsín left the minimum size of a connected $(8,5,4)$ covering at either 20 or 21. A replacement of three triples in a cyclic Turán system gives a connected covering with 20 blocks. We give a direct proof of coverage, connectivity and the matching ordinary lower bound. Among the six previously classified isomorphism classes of minimum ordinary coverings, three have connected block graphs. The example is identified explicitly in a public design catalogue.
+\end{abstract}
+\noindent\textbf{Keywords.} Covering designs, Turán systems, block-intersection graphs.\\
+\textbf{MSC 2020.} 05B40, 05C65.
+\section{The eight-point question}
+A family of five-element subsets of $V=\set{1,\ldots,8}$ is a covering if every four-element subset is contained in a block. Its graph joins distinct blocks sharing four points. Write $\CC(8,5,4)$ for the smallest size of a covering with connected graph. Chappelon et al.\ \cite[Proposition 3.7]{ckmr} denote this number by $\CC(8,4)$ and bound it between 20 and 21. The first preprint (2013) gave a bound implying 20; the revised preprint (2014) left this case open. For the cyclic parts $123,456,78$ and chosen pairs $12,45,78$, the pair replacement in the first version leaves $1246$ uncovered. Our replacement below covers this four-set as well. See \href{https://arxiv.org/pdf/1306.5636v1}{version 1} and \href{https://arxiv.org/pdf/1306.5636v2}{version 2}. The lower bound already holds for ordinary coverings. The underlying ordinary designs were classified earlier \cite{zou,ars,froh}.
+\begin{theorem}\label{thm}
+There is a connected $(8,5,4)$ covering with 20 blocks. Consequently $\CC(8,5,4)=20$.
+\end{theorem}
+To describe it, take the complement of each five-element block in $V$. A family $H$ of triples represents a covering precisely when every four-set contains some triple of $H$: take the complement of the four-set in the original condition. Also, for distinct triples $s,t$,
+\[
+|(V\setminus s)\cap(V\setminus t)|=8-|s\cup t|=2+|s\cap t|.
+\]
+Thus the graph on triples joins those sharing a pair. In what follows, $124$ denotes the unordered triple $\{1,2,4\}$.
+\section{A three-triple modification}
+Let $A=123$, $B=456$, $C=78$ be cyclically ordered parts. Take all triples inside one part and all triples consisting of a pair in one part and one point in its successor. This gives $2+9+6+3=20$ triples. Any four-set with three points in one part contains an internal triple. In a $2+2$ split one of the two occupied parts succeeds the other, and in a $2+1+1$ split the successor of the doubled part is occupied. These cases prove coverage.
+\[
+H=(H_{\rm cyc}\setminus\{123,234,235\})\cup\{237,238,345\}.
+\]
+\noindent Every removed triple contains $23$. Only four-sets containing $23$ therefore need to be rechecked. If one of their two other points belongs to $\{6,7,8\}$, use $236$, $237$ or $238$. Otherwise the other pair is $14$, $15$ or $45$; use $124$, $125$ or $345$, respectively. Hence $H$ still covers every four-set.
+\par
+For connectivity, the triples $12i,13i$ for $i\in B$ form two cliques joined by $124,134$. The triple $236$ attaches at $126$. All triples consisting of a $B$-pair and a $C$-point attach to $456$. The three triples containing $78$ and an $A$-point form a clique. The triples $237,238$ each meet $236$ in $23$ and $278$ in a pair. Finally $345$ joins $134$ to $456$. This accounts for every triple, proving the upper bound of Theorem~\ref{thm}.
+\section{A self-contained lower bound}
+Let $h_n$ denote the least number of triples meeting the requirement that every four-set contains a selected triple. Deleting a point preserves this requirement. In the $n$ point-deletions each triple occurs $n-3$ times, so $(n-3)h_n\ge n h_{n-1}$. A triple on five points lies in two of the five four-sets, hence $h_5\ge3$, $h_6\ge6$ and $h_7\ge11$. In any six-triple cover on six points all degrees are at most three (delete a point), hence all equal three by their sum.
+\begin{lemma} $h_7\ge12$. \end{lemma}
+\begin{proof}
+Suppose a seven-point cover has eleven triples. Each degree is at most five by deletion, and the degree sum is 33. The degrees are therefore $3,5,5,5,5,5,5$ or $4,4,5,5,5,5,5$. For a degree-five point $v$, deleting $v$ leaves a 3-regular cover. Hence each other point $u$ occurs with $v$ in exactly $d(u)-3$ triples. In the first case the degree-three point occurs with none of the others, a contradiction.
+In the second case let $x,y$ have degree four. Each occurs once with each of the five high-degree points. The pair multiplicities at $x$ sum to $2d(x)=8$, so the pair $xy$ occurs in three triples, with three different high points. Call the other two high points $b,c$. The remaining triple at $x$ must be $xbc$, and similarly $ybc$ occurs. Of the eleven triples, only six now lie entirely on the high points. Yet every high triple $S$ omitting at least one of $b,c$ must itself be present: in $S\cup\{x\}$ no other triple can cover this four-set. There are $\binom53-3=7$ such triples, a contradiction.
+\end{proof}
+It follows that $5h_8\ge8\cdot12$, so $h_8\ge20$. This proves the matching lower bound, even without connectivity.
+\section{Connectivity in the known catalogue}
+Applegate, Rains and Sloane \cite[Table V]{ars} give six isomorphism classes of minimum ordinary $(8,5,4)$ coverings. We obtain the following component orders, in the order of Markström's catalogue \cite{mark}.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Catalogue entry & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
+Component orders & $7,13$ & $3,7,10$ & $20$ & $20$ & $20$ & $8,12$\\
+Graph edges & 41 & 45 & 41 & 41 & 41 & 43\\\bottomrule
+\end{tabular}
+\end{center}
+The relabelling $(1,2,3,4,5,6,7,8)\mapsto(7,8,2,3,4,1,5,6)$ sends the complementary five-blocks of our example to entry 3. Thus the design is a previously catalogued object. The connectivity test singles out precisely three of the six classes.
+\par
+As a check independent of the catalogue, we generated all minimum covers up to relabelling. For any $n$-point family with at most $m$ triples, some point deletion retains at most $\lfloor(n-3)m/n\rfloor$ triples. Starting at $(n,m)=(8,20)$ gives successive caps $12,6,3,1$ down to four points. To extend a smaller representative, choose every possible link graph of the new point within the size cap. Every old triple absent from the representative must contain an edge of this link graph, a necessary and sufficient test for the new four-sets. Retain one representative up to vertex permutation. This produces $1,1,1,4,6$ classes at orders four through eight and reproduces the component table up to row order.
+\par
+The accompanying Python scripts \texttt{check.py} and \texttt{enumerate\_covers.py} verify the example directly and repeat this generation. The 70 four-sets lie in exactly one, two, three or four blocks with respective frequencies $48,17,2,3$. The proof of Theorem~\ref{thm} requires no enumeration. The computations and the elementary modification describe a property of known extremal systems; no priority claim is made for the underlying designs.
+\paragraph{Formal verification.} The Lean 4.28.0 theorem \texttt{CC854.exactMinimum} quantifies over duplicate-free families of five-point blocks, checks paths in their block graphs and proves the universal lower bound. The finite seven-point calculation uses a compiler-accelerated Boolean certificate check. Its axiom report includes \texttt{Lean.ofReduceBool} and \texttt{Lean.trustCompiler}. The six-class calculation is independently reproducible in Python.
+\begin{thebibliography}{9}
+\bibitem{ckmr} J. Chappelon, K. Knauer, L. P. Montejano and J. L. Ramírez Alfonsín, Connected covering numbers, \emph{J. Combin. Des.} 23 (2015), 534--549. \href{https://doi.org/10.1002/jcd.21425}{doi:10.1002/jcd.21425}.
+\bibitem{zou} J. Zou, \emph{Computational Techniques in Turan Problems}, master's thesis, Rochester Institute of Technology, 1992. \url{https://repository.rit.edu/theses/651/}.
+\bibitem{ars} D. Applegate, E. M. Rains and N. J. A. Sloane, On asymmetric coverings and covering numbers, \emph{J. Combin. Des.} 11 (2003), 218--228. \href{https://doi.org/10.1002/jcd.10022}{doi:10.1002/jcd.10022}.
+\bibitem{froh} A. Frohmader, More constructions for Turán's $(3,4)$-conjecture, arXiv:0806.4208 (2008), Construction 2.1 and Section 4. \url{https://arxiv.org/abs/0806.4208}.
+\bibitem{mark} K. Markström, Catalogue of covering designs, data file \texttt{covdes-n=8-k=5-t=4}. \url{http://abel.math.umu.se/~klasm/Data/hypergraphs/coveringdesign.html}.
+\end{thebibliography}
+\end{document}
